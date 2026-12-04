@@ -1,9 +1,13 @@
 from __future__ import annotations
+
 import math
 import random
 from collections.abc import Sequence
 from typing import Any
+
 from .prompts import LABELS
+
+
 def confusion_matrix(gold: Sequence[str], pred: Sequence[str | None]) -> dict[str, dict[str, int]]:
     cols = [*LABELS, "unparsed"]
     cm = {g: {p: 0 for p in cols} for g in LABELS}

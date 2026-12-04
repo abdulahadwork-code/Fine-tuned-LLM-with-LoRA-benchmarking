@@ -1,10 +1,13 @@
 from __future__ import annotations
+
 import json
 import logging
 import os
 from typing import Annotated
+
 import typer
 from rich.logging import RichHandler
+
 from .config import load_config
 
 app = typer.Typer(add_completion=False, help="QLoRA fine-tuning + benchmarking on PubMedQA.")
@@ -85,6 +88,7 @@ def serve(
 ) -> None:
     """Serving the fine tuned model over HTTP FastApi"""
     import uvicorn
+
     from .serve import create_app
     if config:
         os.environ["DOMAIN_LLM_CONFIG"] = config

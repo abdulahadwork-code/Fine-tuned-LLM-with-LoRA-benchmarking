@@ -1,5 +1,6 @@
 """Benchmark base model vs. fine-tuned model vs. API model on the heldout test split."""
 from __future__ import annotations
+
 import gc
 import json
 import logging
@@ -7,12 +8,14 @@ from collections.abc import Callable
 from itertools import combinations
 from pathlib import Path
 from typing import Any
+
 from .config import ProjectConfig
 from .data import Example, load_or_build_splits
 from .metrics import mcnemar_exact, summarize
 from .predictors import Predictor
 from .prompts import parse_label
 from .report import write_report
+
 log = logging.getLogger(__name__)
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():

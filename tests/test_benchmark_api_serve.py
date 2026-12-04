@@ -1,9 +1,12 @@
 """ One thing that is important to understand here is that this Pipeline tests with fake predictors / fake API client (no GPU, no network)."""
 import json
 from types import SimpleNamespace
+
 import pytest
+
 from domain_llm.config import ApiModelConfig, load_config
 from domain_llm.predictors import Generation
+
 
 class FakePredictor:
     def __init__(self, name, answer_fn):
@@ -83,6 +86,7 @@ def test_anthropic_predictor_refusal_and_exception():
 
 def test_serve_endpoints(monkeypatch):
     from fastapi.testclient import TestClient
+
     from domain_llm.serve import create_app
     fake = FakePredictor("ft", lambda m: "Answer: maybe\nRationale: mixed evidence")
     with TestClient(create_app(predictor=fake, model_label="test")) as client:

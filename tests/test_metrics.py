@@ -1,4 +1,5 @@
 import pytest
+
 from domain_llm.metrics import (
     accuracy,
     bootstrap_ci,
@@ -8,6 +9,7 @@ from domain_llm.metrics import (
     per_class_prf,
     percentile,
 )
+
 GOLD = ["yes", "yes", "no", "no", "maybe"]
 PRED = ["yes", "no", "no", None, "maybe"]
 

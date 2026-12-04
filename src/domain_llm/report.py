@@ -1,9 +1,12 @@
 """Markdown + PNG report for benchmark results"""
 from __future__ import annotations
+
 import logging
 from pathlib import Path
 from typing import Any
+
 from .prompts import LABELS
+
 log = logging.getLogger(__name__)
 DISPLAY = {"base": "Base model (zero-shot)", "finetuned": "Fine-tuned (QLoRA)", "api": "API model"}
 

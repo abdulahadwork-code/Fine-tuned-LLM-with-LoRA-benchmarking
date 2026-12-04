@@ -1,4 +1,5 @@
 import pytest
+
 from domain_llm.config import load_config
 from domain_llm.data import (
     DatasetSplits,
@@ -9,6 +10,8 @@ from domain_llm.data import (
     save_splits,
     stratified_split,
 )
+
+
 def test_normalize_record():
     rec = {
         "pubid": 123,

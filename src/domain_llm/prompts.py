@@ -1,7 +1,9 @@
 """Prompt + answer parsing. All three systems get the same prompt."""
 from __future__ import annotations
+
 import re
 from collections.abc import Sequence
+
 LABELS: tuple[str, ...] = ("yes", "no", "maybe")
 SYSTEM_PROMPT = (
     "You are a biomedical research assistant. You answer research questions using only the "

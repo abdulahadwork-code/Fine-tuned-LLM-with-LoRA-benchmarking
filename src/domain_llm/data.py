@@ -1,4 +1,5 @@
 from __future__ import annotations
+
 import json
 import logging
 import random
@@ -7,8 +8,10 @@ from collections.abc import Iterable, Mapping
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
 from .config import DataConfig
 from .prompts import LABELS, build_messages, build_target
+
 log = logging.getLogger(__name__)
 SPLITS = ("train", "val", "test")
 

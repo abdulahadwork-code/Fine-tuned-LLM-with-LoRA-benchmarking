@@ -1,4 +1,5 @@
 import pytest
+
 from domain_llm.prompts import (
     build_messages,
     build_target,
@@ -6,6 +7,8 @@ from domain_llm.prompts import (
     parse_label,
     parse_rationale,
 )
+
+
 @pytest.mark.parametrize(
     "text,expected",
     [

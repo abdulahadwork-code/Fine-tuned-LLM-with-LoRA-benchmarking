@@ -1,8 +1,11 @@
 """Model / tokenizer loading with optional 4 bit (QLoRA) or 8 bit quantisation."""
 from __future__ import annotations
+
 import logging
 from typing import Any
+
 from .config import ModelConfig
+
 log = logging.getLogger(__name__)
 
 def resolve_dtype(name: str):
@@ -18,7 +21,7 @@ def device_supports_quantization() -> bool:
     if not torch.cuda.is_available():
         return False
     try:
-        import bitsandbytes  
+        import bitsandbytes
     except ImportError:
         return False
     return True
