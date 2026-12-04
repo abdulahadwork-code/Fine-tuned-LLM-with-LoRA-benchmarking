@@ -1,10 +1,6 @@
-"""Common predictor interface implemented by the local HF model and the API model."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Protocol
-
 
 @dataclass
 class Generation:
@@ -15,10 +11,8 @@ class Generation:
     cost_usd: float = 0.0
     error: str | None = None
 
-
 class Predictor(Protocol):
     name: str
-
     def generate(self, batch: list[list[dict[str, str]]]) -> list[Generation]:
         """Generate one completion per chat-message list."""
         ...

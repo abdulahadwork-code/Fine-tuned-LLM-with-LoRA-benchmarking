@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧬 PubMedQA-QLoRA
+#  PubMedQA-QLoRA
 
 ### Fine-tuning a small LLM for biomedical question answering, benchmarked against its base model and a frontier API model
 
@@ -16,7 +16,7 @@
 
 ---
 
-## 📌 Overview
+## Overview
 
 Large API models are accurate, but every request costs money, sends data to a third party and adds
 network latency. That matters in **healthcare**. Can a **1.5-billion-parameter open model**,
@@ -42,7 +42,7 @@ Output  Answer: yes
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -61,7 +61,7 @@ flowchart LR
 
 ---
 
-## ✨ Key features
+## Key features
 
 | Area | What's implemented |
 |---|---|
@@ -74,7 +74,7 @@ flowchart LR
 
 ---
 
-## 📊 Results
+## Results
 
 > **Status:** the full GPU run is pending. Train with `configs/qlora.yaml` and paste the table from
 > `outputs/benchmark/report.md` here.
@@ -92,7 +92,7 @@ format rose from **12.5% → 87.5%**. This confirms the training loop works; acc
 
 ---
 
-## 🔬 Method
+## Method
 
 ### Dataset: PubMedQA
 
@@ -121,7 +121,7 @@ models use greedy decoding. Unparseable outputs and API errors count as **incorr
 
 ---
 
-## 🚀 Quick start
+## Quick start
 
 ### 1. Install
 
@@ -185,7 +185,7 @@ If you run out of memory, add `-s train.per_device_train_batch_size=2 -s train.g
 
 ---
 
-## 🌐 Serving
+## Serving
 
 ```bash
 domain-llm serve -c configs/qlora.yaml        # Swagger UI at http://localhost:8000/docs
@@ -235,7 +235,7 @@ DOMAIN_LLM_MERGED_MODEL=outputs/merged domain-llm serve
 
 ---
 
-## 📁 Project structure
+## Project structure
 
 ```text
 ├── configs/
@@ -262,7 +262,7 @@ DOMAIN_LLM_MERGED_MODEL=outputs/merged domain-llm serve
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 pytest             # 31 tests: parsing, splits, leakage, metrics, config, benchmark, API client, server
@@ -273,7 +273,7 @@ CI runs lint and tests on Python 3.10 and 3.12 for every push and pull request.
 
 ---
 
-## 🛠️ Tech stack
+## Tech stack
 
 **Deep learning:** PyTorch · Hugging Face Transformers · PEFT (LoRA) · bitsandbytes (4-bit) · Accelerate · Datasets
 **NLP:** instruction tuning · chat templates · completion-only SFT · constrained answer parsing
@@ -283,7 +283,7 @@ CI runs lint and tests on Python 3.10 and 3.12 for every push and pull request.
 
 ---
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [ ] Publish full GPU results
 - [ ] LoRA rank ablation (r = 4 / 8 / 16 / 64) and QLoRA vs LoRA comparison
@@ -294,17 +294,17 @@ CI runs lint and tests on Python 3.10 and 3.12 for every push and pull request.
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 Research and educational project. **Not a medical device.** Do not use it for clinical decisions.
 
-## 📚 References
+## References
 
 - Jin et al. (2019). *PubMedQA: A Dataset for Biomedical Research Question Answering.* [arXiv:1909.06146](https://arxiv.org/abs/1909.06146)
 - Hu et al. (2021). *LoRA: Low-Rank Adaptation of Large Language Models.* [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 - Dettmers et al. (2023). *QLoRA: Efficient Finetuning of Quantized LLMs.* [arXiv:2305.14314](https://arxiv.org/abs/2305.14314)
 
-## 👤 Author
+## Author
 
 **Abdul Ahad** · [GitHub](https://github.com/abdulahadwork-code)
 

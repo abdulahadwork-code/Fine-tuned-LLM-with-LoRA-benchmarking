@@ -1,7 +1,5 @@
-"""QLoRA fine-tuning. Loss is only computed on the answer tokens (prompt is masked with -100)."""
-
+"""QLoRA fine tuning, Loss is only computed on the answer tokens (prompt is masked with -100)."""
 from __future__ import annotations
-
 import dataclasses
 import json
 import logging
@@ -10,17 +8,13 @@ import subprocess
 import time
 from pathlib import Path
 from typing import Any
-
 from .config import ProjectConfig, dump_config
 from .data import Example, load_or_build_splits
 from .modeling import count_parameters, load_base_model, load_tokenizer
 
 log = logging.getLogger(__name__)
 IGNORE_INDEX = -100
-
-
 def tokenize_example(ex: Example, tokenizer, max_seq_length: int, max_context_chars: int) -> dict:
-    """Tokenise one example into input_ids / attention_mask / labels with prompt masking."""
     prompt_msgs = ex.messages(max_context_chars, with_target=False)
     full_msgs = ex.messages(max_context_chars, with_target=True)
 
@@ -30,26 +24,19 @@ def tokenize_example(ex: Example, tokenizer, max_seq_length: int, max_context_ch
     full_text = tokenizer.apply_chat_template(full_msgs, tokenize=False)
     if full_text.startswith(prompt_text):
         completion_text = full_text[len(prompt_text) :]
-    else:  # template does not render the generation prompt as a prefix; be robust
+    else:  
         completion_text = full_msgs[-1]["content"] + (tokenizer.eos_token or "")
-
     prompt_ids = tokenizer(prompt_text, add_special_tokens=False)["input_ids"]
     completion_ids = tokenizer(completion_text, add_special_tokens=False)["input_ids"]
-
-    # Keep the whole prompt; truncate the completion (rationale) if the sequence is too long.
     room = max_seq_length - len(prompt_ids)
     if room < 8:
-        # Prompt alone is too long: trim from the *left* of the prompt (keeps question + answer).
         keep = max_seq_length - min(len(completion_ids), 32)
         prompt_ids = prompt_ids[-keep:]
         room = max_seq_length - len(prompt_ids)
     completion_ids = completion_ids[:room]
-
     input_ids = prompt_ids + completion_ids
     labels = [IGNORE_INDEX] * len(prompt_ids) + completion_ids
     return {"input_ids": input_ids, "attention_mask": [1] * len(input_ids), "labels": labels}
-
-
 def _git_commit() -> str | None:
     try:
         return subprocess.check_output(
@@ -57,13 +44,10 @@ def _git_commit() -> str | None:
         ).strip()
     except Exception:
         return None
-
-
 def _run_metadata(cfg: ProjectConfig, extra: dict[str, Any]) -> dict[str, Any]:
     import peft
     import torch
     import transformers
-
     return {
         "experiment_name": cfg.experiment_name,
         "git_commit": _git_commit(),
@@ -74,8 +58,6 @@ def _run_metadata(cfg: ProjectConfig, extra: dict[str, Any]) -> dict[str, Any]:
         "cuda": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
         **extra,
     }
-
-
 def train(cfg: ProjectConfig) -> Path:
     import torch
     from datasets import Dataset
@@ -88,26 +70,21 @@ def train(cfg: ProjectConfig) -> Path:
         set_seed,
     )
     from transformers.trainer_utils import get_last_checkpoint
-
     set_seed(cfg.data.seed)
     out_dir = Path(cfg.train.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     dump_config(cfg, out_dir / "config.yaml")
-
     splits = load_or_build_splits(cfg.data)
     tokenizer = load_tokenizer(cfg.model.base_model, cfg.model.trust_remote_code, "right")
-
     def to_ds(examples: list[Example]) -> Dataset:
         rows = [
             tokenize_example(e, tokenizer, cfg.train.max_seq_length, cfg.data.max_context_chars)
             for e in examples
         ]
         return Dataset.from_list(rows)
-
     train_ds = to_ds(splits.train)
     eval_ds = to_ds(splits.val) if splits.val else None
     log.info("Tokenised %d train / %d val examples", len(train_ds), len(eval_ds or []))
-
     model, quantized = load_base_model(cfg.model, quantize=True)
     model.config.use_cache = False
     if quantized:
@@ -117,7 +94,6 @@ def train(cfg: ProjectConfig) -> Path:
     elif cfg.train.gradient_checkpointing:
         model.gradient_checkpointing_enable()
         model.enable_input_require_grads()
-
     lora = LoraConfig(
         r=cfg.lora.r,
         lora_alpha=cfg.lora.alpha,
@@ -134,20 +110,16 @@ def train(cfg: ProjectConfig) -> Path:
         f"{params['total']:,}",
         100 * params["trainable"] / max(params["total"], 1),
     )
-
     use_cuda = torch.cuda.is_available()
     bf16 = use_cuda and torch.cuda.is_bf16_supported()
     has_eval = eval_ds is not None and len(eval_ds) > 0
     early_stop = has_eval and cfg.train.early_stopping_patience is not None
-
-    # transformers >=5 folds `warmup_ratio` into `warmup_steps` (a float in [0, 1) is a ratio).
     arg_fields = {f.name for f in dataclasses.fields(TrainingArguments)}
     warmup = (
         {"warmup_ratio": cfg.train.warmup_ratio}
         if "warmup_ratio" in arg_fields
         else {"warmup_steps": cfg.train.warmup_ratio}
     )
-
     args = TrainingArguments(
         **warmup,
         output_dir=str(out_dir / "checkpoints"),
@@ -179,7 +151,6 @@ def train(cfg: ProjectConfig) -> Path:
         remove_unused_columns=False,
         seed=cfg.data.seed,
     )
-
     trainer = Trainer(
         model=model,
         args=args,
@@ -194,21 +165,16 @@ def train(cfg: ProjectConfig) -> Path:
             else []
         ),
     )
-
-    # Pick up from the newest checkpoint if a previous run was interrupted (e.g. Colab disconnect).
     ckpt_dir = out_dir / "checkpoints"
     last_ckpt = get_last_checkpoint(str(ckpt_dir)) if ckpt_dir.is_dir() else None
     if last_ckpt:
         log.info("Resuming training from %s", last_ckpt)
-
     t0 = time.perf_counter()
     result = trainer.train(resume_from_checkpoint=last_ckpt)
     train_seconds = time.perf_counter() - t0
-
     adapter_dir = out_dir / "adapter"
     trainer.model.save_pretrained(str(adapter_dir))
     tokenizer.save_pretrained(str(adapter_dir))
-
     metrics: dict[str, Any] = {"train": result.metrics, "train_seconds": train_seconds}
     if has_eval:
         metrics["eval"] = trainer.evaluate()

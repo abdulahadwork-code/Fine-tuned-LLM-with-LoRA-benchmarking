@@ -1,7 +1,5 @@
 import pytest
-
 from domain_llm.data import Example
-
 
 def make_examples(n_yes=30, n_no=20, n_maybe=10):
     out = []
@@ -19,8 +17,6 @@ def make_examples(n_yes=30, n_no=20, n_maybe=10):
             )
             i += 1
     return out
-
-
 @pytest.fixture
 def examples():
     return make_examples()

@@ -1,5 +1,4 @@
-# End-to-end smoke test that runs on a laptop CPU in a few minutes.
-# Uses a 135M-parameter chat model and a tiny slice of data. Numbers are NOT meaningful.
+# End to end smoke test that runs on a laptop CPU in a few minutes, Uses a 135M parameter chat model and a tiny slice of data,numbers are NOT meaningful
 experiment_name: smoke-test
 
 data:

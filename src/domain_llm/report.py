@@ -1,21 +1,14 @@
-"""Markdown + PNG report for benchmark results."""
-
+"""Markdown + PNG report for benchmark results"""
 from __future__ import annotations
-
 import logging
 from pathlib import Path
 from typing import Any
-
 from .prompts import LABELS
-
 log = logging.getLogger(__name__)
-
 DISPLAY = {"base": "Base model (zero-shot)", "finetuned": "Fine-tuned (QLoRA)", "api": "API model"}
-
 
 def _pct(x: float) -> str:
     return f"{100 * x:.1f}%"
-
 
 def render_markdown(summary: dict[str, Any]) -> str:
     systems = summary["systems"]
@@ -78,12 +71,9 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "latency is wall-clock per request and includes network time.",
     ]
     return "\n".join(lines) + "\n"
-
-
 def _plot(summary: dict[str, Any], path: Path) -> None:
     try:
         import matplotlib
-
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
@@ -111,8 +101,6 @@ def _plot(summary: dict[str, Any], path: Path) -> None:
     fig.tight_layout()
     fig.savefig(path, dpi=150)
     plt.close(fig)
-
-
 def write_report(summary: dict[str, Any], out_dir: str | Path) -> Path:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
