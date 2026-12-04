@@ -21,7 +21,7 @@ def device_supports_quantization() -> bool:
     if not torch.cuda.is_available():
         return False
     try:
-        import bitsandbytes
+        import bitsandbytes   # noqa: F401
     except ImportError:
         return False
     return True
