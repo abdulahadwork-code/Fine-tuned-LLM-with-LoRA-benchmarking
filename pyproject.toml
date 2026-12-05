@@ -18,7 +18,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Model training / local inference
 train = [
     "torch>=2.3",
     "transformers>=4.56",
@@ -27,11 +26,12 @@ train = [
     "datasets>=3.0",
     "bitsandbytes>=0.45; platform_system != 'Darwin'",
 ]
-# API baseline
 api = ["anthropic>=0.75"]
-# HTTP serving
-serve = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
-# Plots in the benchmark report
+serve = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "opentelemetry-api<1.46",
+]
 report = ["matplotlib>=3.8"]
 dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
 all = ["domain-llm[train,api,serve,report]"]

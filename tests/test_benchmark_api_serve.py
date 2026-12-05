@@ -1,4 +1,6 @@
-""" One thing that is important to understand here is that this Pipeline tests with fake predictors / fake API client (no GPU, no network)."""
+"""One thing that is important to understand here is that this Pipeline tests
+with fake predictors,fake Api client
+"""
 import json
 from types import SimpleNamespace
 
