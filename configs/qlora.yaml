@@ -41,13 +41,13 @@ generation:
   batch_size: 16
 
 api:
-  model: claude-opus-5-5
-  effort: low
+  provider: groq
+  model: llama-3.3-70b-versatile
   max_tokens: 2048
-  enable_fallbacks: true
-  concurrency: 4
-  input_price_per_mtok: 4.0
-  output_price_per_mtok: 20.0
+  enable_fallbacks: false
+  concurrency: 2
+  input_price_per_mtok: 0.0
+  output_price_per_mtok: 0.0
 
 benchmark:
   output_dir: outputs/benchmark

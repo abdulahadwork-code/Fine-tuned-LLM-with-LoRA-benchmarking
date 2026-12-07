@@ -26,7 +26,7 @@ train = [
     "datasets>=3.0",
     "bitsandbytes>=0.45; platform_system != 'Darwin'",
 ]
-api = ["anthropic>=0.75"]
+api = ["anthropic>=0.75", "groq>=0.9"]
 serve = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",

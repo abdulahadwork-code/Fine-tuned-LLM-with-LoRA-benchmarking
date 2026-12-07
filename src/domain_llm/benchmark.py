@@ -66,8 +66,8 @@ def run_system(
 def default_factory(cfg: ProjectConfig) -> Callable[[str], Predictor]:
     def make(system: str) -> Predictor:
         if system == "api":
-            from .api_client import AnthropicPredictor
-            return AnthropicPredictor(cfg.api)
+            from .api_client import build_api_predictor
+            return build_api_predictor(cfg.api)
         from .inference import HFPredictor
         adapter = cfg.benchmark.adapter_path if system == "finetuned" else None
         return HFPredictor(cfg.model, cfg.generation, adapter_path=adapter, name=system)

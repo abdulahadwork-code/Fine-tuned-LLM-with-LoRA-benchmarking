@@ -56,16 +56,14 @@ class GenerationSettings(_Strict):
     max_new_tokens: int = Field(64, gt=0)
     batch_size: int = Field(8, gt=0)
 class ApiModelConfig(_Strict):
-    provider: Literal["anthropic"] = "anthropic"
+    provider: Literal["anthropic", "groq"] = "anthropic"
     model: str = "claude-opus-5-5"
     effort: Literal["low", "medium", "high", "xhigh", "max"] = "low"
     max_tokens: int = 2048
-    # Server-side refusal fallback,Set false on platforms that do not support it.
     enable_fallbacks: bool = True
     concurrency: int = Field(4, gt=0)
     timeout_s: float = 120.0
     max_retries: int = 4
-    # USD per million tokens, used for the cost column of the report.
     input_price_per_mtok: float = 4.0
     output_price_per_mtok: float = 20.0
 class BenchmarkConfig(_Strict):
